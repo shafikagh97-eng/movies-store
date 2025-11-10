@@ -6,7 +6,7 @@ a complete Express.js server with MongoDB database integration, proper file stru
 
 - Full CRUD (Create, Read, Update, Delete) operations for both movies and genres, allowing complete control over data.
 
-- Genre–Movie Relationship
+- Genre–Movie Relationshipm
   Movies are linked to genres, and all movie endpoints return populated genre details for easier integration and readability.
 
 - Flexible Filtering & Retrieval
@@ -48,7 +48,7 @@ http://localhost:5000
     Use Postman to test endpoints, or run the included collection:
     [visit] (https://documenter.getpostman.com/view/49214327/2sB3WtryDf#e12cebea-9d5a-4417-9075-34a1a956f278)
 
-Select Movie_Genre_API_Test_Collection.json
+
 
 Configure the environment variables (base URL, etc.)
 
