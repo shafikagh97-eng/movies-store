@@ -1,4 +1,5 @@
 const Movie = require("../models/Movie");
+const Genre = require("../models/Genre");
 class MovieController {
   async getAllMovies(req, res, next) {
     try {
@@ -40,6 +41,15 @@ class MovieController {
         price,
         inStock,
       } = req.body;
+
+      //check genre if exist
+      const genreId = await Genre.findById(genre);
+      if (!genreId) {
+        return res.status(404).json({
+          success: false,
+          message: "genre not exist",
+        });
+      }
       const movie = await Movie.create({
         title,
         director,

@@ -3,8 +3,19 @@ const mongoose = require("mongoose");
 const express = require("express");
 const morgan = require("morgan");
 const app = express();
-const logger = require("./src/middlewares/logger");
 
+//not found middleware
+const notFound = (req, res) =>
+  res.status(404).json({
+    success: false,
+    message: "Not Found",
+  });
+//logger middleware
+const logger = (req, res, next) => {
+  const timestamp = new Date().toISOString();
+  console.log(`[${timestamp}] ${req.method} ${req.originalUrl}`);
+  next();
+};
 //middlewares
 app.use(express.json());
 app.use(morgan("dev"));
@@ -13,10 +24,9 @@ app.use("/api/genres", require("./src/routes/genre.routes"));
 app.use("/api/movies", require("./src/routes/movie.routes"));
 
 //not found url
-app.use(require("./src/middlewares/notFound"));
+app.use(notFound);
 //error middleware
 app.use(require("./src/middlewares/errorHandler"));
-app.use(require("./src/middlewares/validationMiddleware"));
 
 //data base and server connect
 mongoose

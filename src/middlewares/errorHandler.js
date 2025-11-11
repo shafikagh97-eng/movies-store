@@ -9,6 +9,14 @@ const errorHandler = (err, req, res, next) => {
       error: message,
     });
   }
+  // Mongoose validation error
+  if (err.name === "ValidationError") {
+    const message = Object.values(err.errors).map((val) => val.message);
+    return res.status(400).json({
+      success: false,
+      error: message,
+    });
+  }
   //defult error
   return res.status(status).json({
     success: false,

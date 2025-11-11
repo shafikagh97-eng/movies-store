@@ -1,11 +1,15 @@
 const express = require("express");
 const router = express.Router();
 const genreController = require("../controllers/genre.controller");
-const { checkExistence } = require("../middlewares/checkExistence");
+const { validationMiddleware } = require("../middlewares/validationMiddleware");
 router.get("/", genreController.getAllGenres);
 router.post("/", genreController.createNewGenre);
 router.get("/:id", genreController.getGenreByid);
-router.put("/:id", checkExistence("genre"), genreController.updateGenre);
-router.delete("/:id", checkExistence("genre"), genreController.deleteGenre);
+router.put("/:id", validationMiddleware("genre"), genreController.updateGenre);
+router.delete(
+  "/:id",
+  validationMiddleware("genre"),
+  genreController.deleteGenre
+);
 
 module.exports = router;

@@ -1,14 +1,17 @@
 const express = require("express");
 const router = express.Router();
 const movieController = require("../controllers/movie.controller");
-const { checkExistence } = require("../middlewares/checkExistence");
-const checkGenre = require("../middlewares/checkGenre");
+const { validationMiddleware } = require("../middlewares/validationMiddleware");
 
 router.get("/", movieController.getAllMovies);
-router.post("/", checkGenre, movieController.createMovie);
+router.post("/", movieController.createMovie);
 router.get("/:id", movieController.getMovieById);
-router.put("/:id", checkExistence("movie"), movieController.updateMovie);
-router.delete("/:id", checkExistence("movie"), movieController.deleteMovie);
+router.put("/:id", validationMiddleware("movie"), movieController.updateMovie);
+router.delete(
+  "/:id",
+  validationMiddleware("movie"),
+  movieController.deleteMovie
+);
 router.get("/genre/:genreId", movieController.getMoviesByGenre);
 
 module.exports = router;
